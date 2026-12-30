@@ -55,6 +55,12 @@ flowchart LR
     J -- "No" --> H
     J -- "Yes" --> K["Ready State Confirmed\n(Saved Offline + Timestamp)"]
     K --> L["Monitor Updates /\nClose Out Alert in History"]
+
+    %% Offline & Escalation Branches
+    A -. "No Network" .-> O["Offline Mode\n(Cached Alerts & Saved Guides)"]
+    O -. "Sync When Online" .-> E
+    B -. "Life-Threatening" .-> Q["Emergency Escalation\n(Call Local Services / Share Location)"]
+    Q -. "Log After Safe" .-> F
 ```
 
 ## 3. Flow Stage Breakdown
